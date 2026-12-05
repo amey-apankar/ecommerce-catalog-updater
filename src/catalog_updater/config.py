@@ -28,6 +28,7 @@ class StockConfig(BaseModel):
 
 
 class MatchingConfig(BaseModel):
+    min_name_score: float = 65.0
     auto_match_threshold: float = 82.0
     ambiguous_threshold: float = 65.0
     tie_margin: float = 8.0

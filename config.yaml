@@ -14,6 +14,7 @@ stock:
   mode: count_of_pack
 
 matching:
+  min_name_score: 65.0
   auto_match_threshold: 82.0
   ambiguous_threshold: 65.0
   tie_margin: 8.0
