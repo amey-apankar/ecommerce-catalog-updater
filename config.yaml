@@ -1,0 +1,87 @@
+paths:
+  farmer_file: data/input/Farmer Extract XL.xls
+  product_file: data/input/Product Details XL.xls
+  output_product_file: output/Updated_Product_Details.xlsx
+  reconciliation_report: output/Reconciliation_Report.xlsx
+
+sheets:
+  farmer_sheet: Product Orders
+  product_sheet: Products
+
+stock:
+  # count_of_pack: adds Count of Pack (e.g. 8 packs of 0.25 kg for a 250 gm SKU)
+  # delivered_qnty: adds raw Delivered Qnty (e.g. 2.0 kg)
+  mode: count_of_pack
+
+matching:
+  auto_match_threshold: 82.0
+  ambiguous_threshold: 65.0
+  tie_margin: 8.0
+  top_k: 5
+  pack_tolerance_ratio: 0.06
+  allow_child_weight_range_fallback: true
+  use_llm: false
+  llm_model: gpt-4o-mini
+
+categories:
+  inactive_name: Not Used
+  active_priority_boost: 10.0
+  subcategory_match_boost: 6.0
+  not_used_penalty: -12.0
+  incompatible_category_penalty: -30.0
+  farmer_to_catalog_categories:
+    vegetables:
+      - Veggies & Fruits
+    leafy vegetables:
+      - Veggies & Fruits
+    salads:
+      - Veggies & Fruits
+    fruits:
+      - Veggies & Fruits
+      - Mangoes
+  farmer_to_catalog_subcategories:
+    vegetables:
+      - Vegetables
+    leafy vegetables:
+      - Leafy Vegetables
+    salads:
+      - Salads
+    fruits:
+      - Fruits
+      - Mango
+  incompatible_categories:
+    - Ready to Eat
+    - Ready to Cook
+    - Personal Care
+    - Dairy Products
+    - A2 Milk
+    - Puja (Prayer) Samagri
+    - Fresh Baskets
+
+synonyms:
+  - [palak, spinach]
+  - [cauliflower, gobhi, gobi, phool gobhi, phoolgobhi]
+  - [capsicum, shimla mirch, bell pepper]
+  - [mint, pudina, phudina]
+  - [lettuce, salad patta]
+  - [raw banana, kela, kaccha kela]
+  - [papaya, papita]
+  - [beetroot, chukandar, beet]
+  - [rose apple, panneer, paneer apple, chambakka]
+  - [bottle gourd, lauki, ghiya]
+  - [ridge gourd, jhingi, turai]
+
+noise_phrases:
+  - natural
+  - organic
+  - fresh
+  - weekly
+  - discounted
+  - heavy discounted
+  - day after delivery
+  - for curry
+  - tue-fri
+  - from ooty
+  - from manali
+  - from kashmir
+  - from west bengal
