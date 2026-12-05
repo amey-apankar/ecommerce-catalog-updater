@@ -384,14 +384,16 @@ def match_farmer_items(
                 )
             )
         else:
+            all_by_score = sorted(scored, key=lambda c: (c.total_score, c.name_score), reverse=True)
+            top_unmatched = all_by_score[: mcfg.top_k]
             results.append(
                 MatchResult(
                     farmer_item=farmer,
                     decision=MatchDecision.UNMATCHED,
-                    score=best_overall.total_score if best_overall else 0.0,
+                    score=top_unmatched[0].total_score if top_unmatched else 0.0,
                     match_method="none",
                     reason="No catalog SKU met matching and category/pack compatibility thresholds.",
-                    candidates=by_score[: mcfg.top_k],
+                    candidates=top_unmatched,
                 )
             )
 
